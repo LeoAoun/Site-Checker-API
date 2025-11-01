@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack_main
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs,dynamodb,s3,iam,lambda,logs,cloudwatch
+      - PERSISTENCE=1
+      - LOCALSTACK_HOST=localhost
+    volumes:
+      - localstack_data:/var/lib/localstack
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:4566/_localstack/health" ]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  setup:
+    build:
+      context: .
+    command: "npm run setup:local"
+    environment:
+      - LOCALSTACK_ENDPOINT=http://localstack:4566
+    depends_on:
+      localstack:
+        condition: service_healthy    
+  worker:
+    build:
+      context: .
+    environment:
+      - LOCALSTACK_ENDPOINT=http://localstack:4566
+    command: "npm run worker:start"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  api:
+    build:
+      context: .
+    ports:
+      - "3333:3333"
+    environment:
+      - LOCALSTACK_ENDPOINT=http://localstack:4566
+    command: "npm run server:start"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+
+volumes:
+  localstack_data:
