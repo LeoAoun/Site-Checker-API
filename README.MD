@@ -1,6 +1,6 @@
 # Site Checker API
 
-## 🚀 Sobre o Projeto
+## Sobre o Projeto
 
 O **Site Checker API** é um serviço de backend assíncrono projetado para verificar o status de múltiplos websites. Um usuário pode submeter uma lista de URLs e receber imediatamente um ID de tarefa. O sistema então processa cada URL em background, e o usuário pode consultar o status e os resultados da tarefa a qualquer momento.
 
