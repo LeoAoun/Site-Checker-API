@@ -16,15 +16,10 @@ O objetivo principal é destacar competências de backend, design de sistemas e 
 Este projeto utiliza um stack moderno focado em performance, escalabilidade e no ecossistema de nuvem.
 
 * **Runtime:** [Node.js](https://nodejs.org)
-    * *Por quê?* É um runtime de JavaScript assíncrono e orientado a eventos.
 * **Linguagem:** [TypeScript](https://www.typescriptlang.org)
-    * *Por quê?* É um superset do JavaScript que adiciona tipagem estática. Isso permite "pegar" erros em tempo de desenvolvimento (e não em produção), melhora drasticamente a manutenibilidade do código e torna a refatoração mais segura, o que é crucial em qualquer projeto sério.
 * **Servidor API:** [Fastify](https://www.fastify.io)
-    * *Por quê?* É um framework web para back-end de alta performance e baixo overhead, ideal para microsserviços e APIs que precisam ser rápidas.
 * **Documentação da API:** [Swagger (OpenAPI)](https://swagger.io)
-    * *Por quê?* O `@fastify/swagger` gera automaticamente uma documentação interativa, essencial para qualquer API.
 * **Containerização:** [Docker](https://www.docker.com) & [Docker Compose](https://docs.docker.com/compose)
-    * *Por quê?* Para criar um ambiente de desenvolvimento idêntico e portátil, orquestrando todos os serviços (API, Worker, Localstack) com um único comando.
 
 ### ☁️ Simulação de Nuvem (AWS)
 
